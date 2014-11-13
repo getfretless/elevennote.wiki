@@ -5,8 +5,8 @@ Create a `Note` model.
 
 A note should have the following fields:
 * `title`
-* 'body_html'
-* 'body_text'
+* `body_html` (type `text`)
+* `body_text` (type `text`)
 * `user_id`, with an index
 * timestamp fields
 
