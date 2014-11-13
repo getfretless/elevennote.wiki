@@ -27,7 +27,7 @@ class CreateNotes < ActiveRecord::Migration
       t.string :title
       t.text :body_html
       t.text :body_text
-      t.references :user, index:true
+      t.references :user, index: true
       t.timestamps
     end
   end

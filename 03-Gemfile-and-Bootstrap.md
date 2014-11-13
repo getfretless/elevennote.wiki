@@ -60,9 +60,17 @@ Add a new stylesheet file named:
 @import 'bootstrap';
 ```
 
+## Remove Turbolinks
+
+Turbolinks is included in new Rails projects by default, but it conflicts with another gem we'll be adding later. We've removed it from the Gemfile, but we also need to remove the following line in `application.js`:
+
+```js
+//= require turbolinks
+```
+
 Let's review our changes and make another commit.
 
 ```shell
 git add .
-git commit -m "Add bootstrap-sass"
+git commit -m "Add bootstrap-sass and remove turbolinks"
 ```

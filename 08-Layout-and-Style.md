@@ -1,4 +1,20 @@
-# Layout and Style
+# Layout, Style, and Flash Helper
+
+Let's add a helper to print flash messages:
+
+_app/helpers/application_helper.rb_
+```ruby
+def flash_messages
+  flash.map do |key, message|
+    alert_type = case key
+      when 'notice' then 'alert-success'
+      when 'alert'  then 'alert-error'
+      else nil
+    end
+    content_tag :p, message, id: 'flash', class: ['alert', alert_type].join(' ')
+  end.join.html_safe
+end
+```
 
 Edit `application.html.erb` as follows:
 
@@ -7,8 +23,8 @@ Edit `application.html.erb` as follows:
 <html>
 <head>
   <title>Elevennote</title>
-  <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track' => true %>
-  <%= javascript_include_tag 'application', 'data-turbolinks-track' => true %>
+  <%= stylesheet_link_tag    'application', media: 'all' %>
+  <%= javascript_include_tag 'application' %>
   <%= csrf_meta_tags %>
 </head>
 <body>
