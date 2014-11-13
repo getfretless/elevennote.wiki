@@ -210,7 +210,7 @@ class WelcomeController < ApplicationController
 end
 ```
 
-_app/views/welcome/index.html_
+_app/views/welcome/index.html.erb_
 ```ruby
 Welcome to Elevennote.
 ```
