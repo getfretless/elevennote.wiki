@@ -41,3 +41,16 @@ Re-navigate to the current directory to make sure your Ruby switcher (RVM/Rbenv/
 cd .
 ruby --version
 ```
+
+Let's fire up the server in a new tab and check it out.
+```shell
+bin/rails s
+```
+
+Now check out `http://localhost:3000` in a browser, and you should see a default Rails page.
+
+Commit.
+```shell
+git add .
+git commit -m "Specify Ruby version for this app"
+```
