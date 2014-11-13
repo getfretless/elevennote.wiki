@@ -33,7 +33,7 @@ end
 Let's make a login form to go with it.
 
 _app/views/sessions/new.html.erb_
-```ruby
+```erb
 <h3>Sign In</h3>
 <%= form_for @user, url: sessions_path do |f| %>
   <p>
@@ -141,7 +141,7 @@ end
 
 Now let's add a logout link to the `application` layout.
 
-```ruby
+```erb
 <header>
   <div class="well">
     ElevenNote
@@ -161,7 +161,7 @@ Now let's add a logout link to the `application` layout.
 Let's go back to our sign up page and add a link to the login page.
 
 _app/views/users/new.html.erb_
-```ruby
+```erb
 <h3>Sign Up for ElevenNote</h3>
 <%= form_for @user do |f| %>
   <p>
@@ -184,7 +184,7 @@ _app/views/users/new.html.erb_
 Let's make a link in the other direction too. Edit the login page (`sessions/new`).
 
 _app/views/sessions/new.html.erb_
-```ruby
+```erb
 <h3>Sign In</h3>
 <%= form_for @user, url: sessions_path do |f| %>
   <p>
@@ -199,6 +199,19 @@ _app/views/sessions/new.html.erb_
   <span class="login">Don't have an account? <%= link_to 'Sign up!', sign_up_path %>.</span>
 <% end %>
 ```
+
+# Restricting access to logged in users
+
+Now that we have `current_user`, let's make an application-wide method to redirect unauthenticated users to the login page.
+
+_app/controllers/application_controller.rb_
+```ruby
+def authorize_user
+  redirect_to login_path, alert: 'Please sign in to view that page.' if current_user.nil?
+end
+```
+
+We'll use this as a `before_action` in our other controllers in order to restrict access.
 
 Everything look good? Commit!
 
