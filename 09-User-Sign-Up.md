@@ -28,13 +28,14 @@ Before we can view the page, we'll need a controller and a view.  Let's pause fo
 
 Rather than writing the text for our flash messages inline, we'll use a _locale_ file. Locale files define text to be used throughout the app, in support of internationalization. Rather than hardcoding the text within the app itself, all such text can be defined in language-specific YAML files. Let's put the text for registration-related flash messages in our English locale file.
 
+_config/locales/en.yml_
 ```yaml
 en:
   hello: "Hello world"
   user:
     flash:
       create:
-        success: "Successfully signed up!"
+        success: "Thanks for signing up!"
         failure: "There was a problem with your registration."
 ```
 
@@ -92,7 +93,7 @@ _app/views/users/new.html.erb_
 
 We don't need the sidebar on the sign up page. In fact, let's use an entirely different layout.
 
-_app/views/layouts/welcome.html.erb_
+_app/views/layouts/landing.html.erb_
 ```erb
 <!DOCTYPE html>
 <html>
@@ -131,12 +132,12 @@ _app/views/layouts/welcome.html.erb_
 </html>
 ```
 
-To use this layout for user-related actions, add `layout 'welcome'` to `UsersController`.
+To use this layout for user-related actions, add `layout 'landing'` to `UsersController`.
 
 _app/controllers/users_controller_
 ```ruby
 class UsersController < ApplicationController
-  layout 'welcome'
+  layout 'landing'
 ```
 
 Before we try signing up, let's edit the `User` model to require `username` and enforce its uniqueness.
@@ -146,9 +147,7 @@ _app/models/user.rb_
 validates :username, presence: true, uniqueness: true
 ```
 
-Now try signing up.
-
-If it worked, commit your work.
+Visit _/sign_up_ and try registering a new user. If it works, commit!
 
 ```shell
 $ git add .

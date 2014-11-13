@@ -196,3 +196,21 @@ span.login {
   margin-left: 1em;
 }
 ```
+
+Let's also add a default route so we have a page we can view in the browser to admire our new layout.
+
+_config/routes.rb_
+```ruby
+root 'welcome#index'
+```
+
+_app/controllers/welcome_controller.rb_
+```ruby
+class WelcomeController < ApplicationController
+end
+```
+
+_app/views/welcome/index.html_
+```ruby
+Welcome to Elevennote.
+```
