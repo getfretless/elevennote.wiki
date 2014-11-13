@@ -63,5 +63,6 @@ Add a new stylesheet file named:
 Let's review our changes and make another commit.
 
 ```shell
+git add .
 git commit -m "Add bootstrap-sass"
 ```
