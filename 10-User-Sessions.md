@@ -11,8 +11,8 @@ There's no point in showing, listing, or updating sessions, so we'll leave them 
 _config/routes.rb_
 ```ruby
 resources :sessions, only: [:create]
-  delete 'logout' => 'sessions#destroy', as: :logout
-  get    'login' => 'sessions#new',      as: :login
+delete 'logout' => 'sessions#destroy', as: :logout
+get    'login' => 'sessions#new',      as: :login
 ```
 
 We'll require the `DELETE` HTTP verb for logouts, just as Devise does.
