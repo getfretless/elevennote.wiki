@@ -193,5 +193,11 @@ class NotesController < ApplicationController
     end
   end
 end
+```
 
+Don't forget to commit your changes.
+
+```shell
+$ git add .
+$ git commit-m "Refactor NotesController."
 ```
