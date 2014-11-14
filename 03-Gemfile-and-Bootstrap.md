@@ -68,6 +68,12 @@ Turbolinks is included in new Rails projects by default, but it conflicts with a
 //= require turbolinks
 ```
 
+And add Bootstrap, after jQuery:
+
+```js
+//= require bootstrap-sprockets
+```
+
 Let's review our changes and make another commit.
 
 ```shell
