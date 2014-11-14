@@ -2,7 +2,7 @@
 
 To let users log in, we'll first need some kind of "Sign up" form, so let's add a route and controller for new user registration registrations.
 
-Let's add resourceful routes for users, but limit them to the `create` action for the time being. We'll use a separate, named route for `users#new`.
+Let's add RESTful routes for users, but limit them to the `create` action for the time being. We'll use a separate, named route for `users#new`.
 
 _config/routes.rb_
 ```ruby

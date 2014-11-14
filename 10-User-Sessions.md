@@ -6,7 +6,7 @@ We need to keep track of when users are and aren't authenticated. Let's make a s
 * `create` for actually logging in
 * `destroy` for logging out.
 
-There's no point in showing, listing, or updating sessions, so we'll leave them out of the routes. We'll use a resourceful route for `create` only, and define named routes for `destroy` and `new`.
+There's no point in showing, listing, or updating sessions, so we'll leave them out of the routes. We'll use a RESTful route for `create` only, and define named routes for `destroy` and `new`.
 
 _config/routes.rb_
 ```ruby
