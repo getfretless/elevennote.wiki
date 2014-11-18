@@ -1,6 +1,6 @@
 # API-specific controller
 
-Let's add a new controller *just* for the api, and since we want this to have a similar RESTful structure as the rest of our app, let's [namespace](http://guides.rubyonrails.org/routing.html#controller-namespaces-and-routing) it under `/api`. That way `/api/notes.json` is a different action than we hit with the normal route `notes#index`.
+Let's add a new controller *just* for the api, and since we want this to have a similar RESTful structure as the rest of our app, let's [namespace](http://guides.rubyonrails.org/routing.html#controller-namespaces-and-routing) it under `/api`. That way `/api/notes.json` is a different action than the one we hit with the existing `notes#index` route.
 
 Additionally, let's namespace it under a version number, so if we have to change this API in the future, the old API will keep working. We don't want to break backwards compatibility with clients that integrated against older versions of the API.
 
