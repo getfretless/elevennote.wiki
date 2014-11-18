@@ -16,7 +16,7 @@ class API::V1::NotesController < ApplicationController
 end
 ```
 
-`@notes.to_json` will take all attributes of the note and render them out in the response JSON objects. What if we added a migration to add, remove, or rename a column? Then the JSON output could change, which may break applications that are consuming that API.
+`@notes.to_json` will take all attributes of the note and render them out in the response as JSON objects. What if we added a migration to add, remove, or rename a column? Then the JSON output could change, which may break applications that are consuming that API.
 
 Rails now ships with a gem named [`jbuilder`](https://github.com/rails/jbuilder) that makes it easier to map Ruby objects to JSON structures in a way that, even if we update the model, the JSON "views" won't change.
 
