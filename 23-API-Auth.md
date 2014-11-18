@@ -4,7 +4,7 @@
 
 Now that we've got that working, we need to scope the notes to the currently logged-in user.
 
-Like we wrote an `authorize_user` method for authorization in the web app, we need a `before_action` to check for a `current_user` when using the API. Since this is a JSON API, we can't expect to be able to save a session cookie, so we will use a `token` in its place.
+Just as we wrote an `authorize_user` method for authorization in the web app, we also need to write a `before_action` to check for a `current_user` when using the API. Since this is a JSON API, we can't expect to be able to save a session cookie, so we will use a `token`—a user-specific API key—in its place.
 
 Let's create a migration with `bin/rails g migration add_api_key_to_user`:
 ```ruby
@@ -15,13 +15,13 @@ class AddAPIKeyToUser < ActiveRecord::Migration
 end
 ```
 
-Let's assume that a user's API token is just a longish string of random stuff, kind of like a password. We've seen that `has_secure_password` creates a longish digest that looks like that sort of thing. It does so using `BCrypt`.
+Let's assume that a user's API token is just a longish string of random characters, kind of like a password. We've seen that `has_secure_password` creates a longish digest that looks like that sort of thing. It does so using `BCrypt`.
 
 Let's use `BCrypt` to encrypt something for the API key as well, because encryption is cool.
 
-(By the way, BCrypt encryption isn't *reversible* encryption. It creates a complex *digest* of whatever you pass it, and if you pass it the same thing twice, the digests will match, but there's no way to get the password back from the digest, unless you use brute force to try all possible letter combinations to make a successful match, which would take a very long time.)
+By the way, BCrypt encryption is _not_ reversible encryption. It creates a complex *digest* of whatever you pass it. If you pass it the same thing twice, the digests will match, but there's no way to get the password back from the digest, short of using brute force to try all possible letter combinations to make a successful match, which would take a very long time.
 
-In the real world, we would add a screen to the web app for users to generate their API keys, but let's just make a `before_create` action on our `User` model to set a BCrypt digest as the api key:
+In the real world, we would add a screen to the web app for users to generate their API keys, but for simplicity's sake let's just make a `before_create` action on our `User` model to set a BCrypt digest as the api key for all new users:
 
 _app/models/user.rb_
 ```ruby
@@ -89,7 +89,7 @@ Now, if we've wired everything together correctly, we should be able to see our 
 
 (Many APIs actually have you send the API key in an HTTP header rather than a query string parameter, but let's keep things simple for this example.)
 
-Let's get the api_key for a user in our app, and pass that along in the request like this:
+Let's get the api_key for a user in our app—use the console to call `generate_api_key` on an existing user if you like—and pass that along in the request like this:
 
 ```
 http://localhost:3000/api/v1/notes?api_key=some_long_api_key
