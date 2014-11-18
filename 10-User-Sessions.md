@@ -48,7 +48,7 @@ _app/views/sessions/new.html.erb_
 <% end %>
 ```
 
-You should now see a lovely form at _/login_. If you actually try to sign in, however, it will blow upon trying to render `create`.
+You should now see a lovely form at _/login_. If you actually try to sign in, however, it will blow up upon trying to render `create`.
 
 To implement `sessions#create`, we need to check if the user exists and whether the password entered encrypts to match the `password_digest` value in our database. We won't make that comparison manually. `has_secure_password` adds an instance method to the `User` model called `authenticate` that handles it for us. Pretty cool, huh?
 
@@ -139,7 +139,7 @@ def display_name
 end
 ```
 
-Now let's add a logout link to the `application` layout.
+Now let's add a logout link to the `application` layout. It will need to use the `DELETE` HTTP method.
 
 ```erb
 <header>
@@ -211,7 +211,13 @@ def authorize_user
 end
 ```
 
-We'll use this as a `before_action` in our other controllers in order to restrict access.
+We'll use this as a `before_action` in our other controllers in order to restrict access. We'll start by `authorize_user` before every action in `NotesController`.
+
+_app/controllers/notes_controller.rb_
+```ruby
+class NotesController < ApplicationController
+  before_action :authorize_user
+```
 
 Everything look good? Commit!
 
