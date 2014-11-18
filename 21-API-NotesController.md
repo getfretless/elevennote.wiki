@@ -13,7 +13,7 @@ namespace :api do
 end
 ```
 
-Rails is going to expect to see our namespaced controller to be  `Api::V1::NotesController`, because that's how the Rails inflection works unless we tell it otherwise.
+Rails is going to expect our namespaced controller to be  `Api::V1::NotesController`, because that's how the Rails Inflector works unless we tell it otherwise.
 
 _http://api.rubyonrails.org/classes/ActiveSupport/Inflector.html_
 > The Inflector transforms words from singular to plural, class names to table names, modularized class names to ones without, and class names to foreign keys.
@@ -25,7 +25,7 @@ _config/initialisers/inflections.rb_
 inflect.acronym 'API'
 ```
 
-Having done that, we must add the necessary folders and files to create our API-specific `NotesController` with a basic `index` action that responds to `.json`:
+Having done that, we must add the necessary folders and files to create our API-specific `NotesController` with an `index` action that responds to `.json`:
 
 _app/controllers/api/v1/notes_controller.rb_
 ```ruby
