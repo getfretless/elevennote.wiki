@@ -90,7 +90,7 @@ class ChirpsController < ApplicationController
 end
 ```
 
-It's great to be able to have different responses to the same controller action/route, but if you need to have a standardized interface for 3rd-party integrations, then it is best to not have API code intermixed with your web application code.
+It's great to be able to have different responses to the same controller action/route, but if you need to have a standardized interface for third-party integrations, then it's best not to have API code mixed in with your web application code.
 
 As we go through our codebase to make future changes and enhancements, it becomes hard to keep ourselves from breaking or changing our API. Even if we can manage never to break that API (with help from automated tests), we can still end up with little islands of code we don't like that *have* to be there just to avoid breaking the API.
 
