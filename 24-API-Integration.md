@@ -33,7 +33,7 @@ gem 'httparty'
 $ bundle
 ```
 
-Next we'll create a model to consume the API. This will not be an Active Record model, but rather a simple singleton class.
+Next we'll create a class to consume the API.
 
 _app/models/eleven_note.rb_
 ```ruby
@@ -67,6 +67,14 @@ class ElevenNote
 end
 ```
 
+In this class, we load the configuration from `secrets.yml`, and implement a class-method to find a note that the API key is authorized to access, and return its JSON response as a Ruby Hash.
+
+We've also implemented a method to send a POST request to ElevenNote's `API::V1::NotesController#create` action, also, returning the JSON response for the note created.
+
+You may also note that this class does not inherit from `ActiveRecord::Base`, despite residing in _app/models_. This is because it doesn't need any of the methods or functionality that it would inherit from Active Record. This class does not interact directly with a database table in this app. This is sometimes called a "Plain Ol' Ruby Object" or `PORO` class.
+
+It just so happens to be a singleton class, as well. That basically means that we never need to instantiate it directly. There will only ever be one instance of this class throughout the application.
+
 Next, we'll add the URL to ElevenNote to _secrets.yml_. We'll also add a valid API key. In a real app, the API key would probably be a per-user setting, but let's assume for now that every user of Elevennit can post to the same ElevenNote account.
 
 _config/secrets.yml_
@@ -83,11 +91,26 @@ Let's try it out. Make sure you have ElevenNote running on port 3000 (or whichev
 elevennit $ bin/rails c
 ```
 
+We should be able to access some notes we own...
 ```ruby
-[1] pry(main)> post = Post.last
+[1] pry(main)> ElevenNote.find(1)
+=> {"id"=>1,
+ "title"=>"Awesome new note",
+ "body_text"=>nil,
+ "body_html"=>"fooooooo",
+ "created_at"=>"2014-11-11T22:06:17.688Z",
+ "updated_at"=>"2014-11-11T22:07:29.246Z"}
+[2] pry(main)>
+```
+
+...and to create some new ones from our `Post` records.
+
+
+```ruby
+[2] pry(main)> post = Post.last
   Post Load (1.0ms)  SELECT  "posts".* FROM "posts"   ORDER BY updated_at ASC LIMIT 1
 => #<Post id: 1, title: "TIL there's an immersive coding experience in Indy...", link: "https://elevenfifty.com/", body: "You should totally check this out. They have a T. ...", created_at: "2014-11-10 20:46:34", updated_at: "2014-11-12 15:18:12", post_type: 0, category_id: 1, user_id: nil>
-[2] pry(main)> ElevenNote.create_from post
+[3] pry(main)> ElevenNote.create_from post
 => {"id"=>9,
  "title"=>"TIL there's an immersive coding experience in Indy.",
  "body_text"=>"https://elevenfifty.com/",
