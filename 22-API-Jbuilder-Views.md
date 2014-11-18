@@ -46,7 +46,7 @@ def index
 end
 ```
 
-Since we're responding only to `.json`, we can also eliminate the block:
+Since we're responding only to `.json`, we can also pass `respond_to` a symbol instead of a block:
 _app/controllers/api/v1/notes_controller.rb_
 ```ruby
 def index
@@ -59,7 +59,7 @@ Now our JSON should look really nice.
 
 ## Lab
 
-Like the `index` method, make a `show` method for the `api/v1/notes_controller` with a reasonable `.jbuilder` template.
+Make a `show` method for `api/v1/notes_controller` with a reasonable `.jbuilder` template, much like the `index` action.
 
 ## Solution
 _app/controllers/api/v1/notes_controller.rb_
