@@ -2,12 +2,14 @@
 
 Add a `before_action` to require users to be logged in before working with notes.
 
-_app/controller/notes_controller.rb_
+
+_app/controllers/notes_controller.rb_
 ```ruby
-before_action :authorize_user
+class NotesController < ApplicationController
+  before_action :authorize_user
 ```
 
-Create a `before_action` to load `@note` for the relevant actions...
+Create another `before_action` to load a `@note` instance variable for the appropriate actions...
 
 _app/controller/notes_controller.rb_
 ```ruby
@@ -37,7 +39,7 @@ end
 
 If the action succeeded, we typically set `flash[:notice]`, and we set it to `t("note.flash.#{action_name}.success")` where `action_name` is `create`, `update`, etc. As it happens, `action_name` is not pseudocode—that actually works!
 
-If the action failed we typically set `flash.now[:alert]` (as we render, rather than redirect) and we show the `failure` message from the translation file.
+If the action failed we typically set `flash.now[:alert]` (as we render, rather than redirect), and we show the `failure` message from the translation file.
 
 _app/controller/notes_controller.rb_
 ```ruby
@@ -111,7 +113,7 @@ def update
 end
 ```
 
-As for `destroy`, we'll redirect to `new_note_path`.
+As for `destroy`, we'll redirect to `new_note_path`. That redirect does mean that our `flash[:now]` message will not display. Feel free to handle that on your own.
 
 _app/controller/notes_controller.rb_
 ```ruby
@@ -121,7 +123,7 @@ def destroy
 end
 ```
 
-We don't really need separate `show` and `edit` pages, as our users aren't likely to need read-only views of their notes. For the sake of nice URLs, let's render `edit` in the show view, and get rid of `edit` altogether. We'll even get rid of the route.
+We don't really need separate `show` and `edit` pages, as our users aren't likely to need read-only views of their notes. For the sake of nice URLs, let's render `edit` in the show view, and get rid of the `edit` method altogether. We'll even get rid of the route.
 
 _app/controller/notes_controller.rb_
 ```ruby

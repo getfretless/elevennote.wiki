@@ -2,7 +2,7 @@
 
 Rather than having a `pages#index` action, we'll show a list of notes in the sidebar on every page when we're logged in.
 
-Let's add a `before_action` to `NotesController` to grab all notes and assign them to an instance variable.
+Let's add a `before_action` to `NotesController` to grab all notes and assign the collection to an instance variable.
 
 _app/controller/notes_controller.rb_
 ```ruby
@@ -16,7 +16,7 @@ def load_notes
 end
 ```
 
-We'll use this in a partial.
+We'll use this instance variable in a partial.
 
 _app/views/notes/_list.html.erb_
 ```erb

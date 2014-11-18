@@ -211,13 +211,7 @@ def authorize_user
 end
 ```
 
-We'll use this as a `before_action` in our other controllers in order to restrict access. We'll start by `authorize_user` before every action in `NotesController`.
-
-_app/controllers/notes_controller.rb_
-```ruby
-class NotesController < ApplicationController
-  before_action :authorize_user
-```
+Later we'll use this as a `before_action` in our other controllers in order to restrict access.
 
 Everything look good? Commit!
 

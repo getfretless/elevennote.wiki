@@ -1,6 +1,8 @@
 # Scoping Notes to Users
 
-Every place you instantiate a `Note` in your controller (_e.g._ using `Note.new` or `Note.find`), cscope it to the current user.
+Every place you instantiate a `Note` in your controller (_e.g._ using `Note.new` or `Note.find`), scope it to the current user.
+
+You may want to run a script in the console to associate any existing note records with a user.
 
 _app/controllers/notes_controller_
 ```ruby
@@ -60,7 +62,7 @@ class NotesController < ApplicationController
   end
 
   def load_notes
-    @notes = current_user.notes.all
+    @notes = current_user.notes.all if current_user.present?
   end
 end
 ```

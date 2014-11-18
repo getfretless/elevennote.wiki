@@ -28,6 +28,8 @@ _app/views/notes/new.html.erb_ and _app/views/notes/edit.html.erb_
 <%= render 'form' %>
 ```
 
+The form partial needs to include a text field for `title` and a textarea for `body_html`.
+
 _app/views/notes/_form.html.erb_
 ```erb
 <%= form_for @note do |f| %>
@@ -43,7 +45,7 @@ _app/views/notes/_form.html.erb_
 <% end %>
 ```
 
-Add `create` and `update` actions to the controller.
+Add `create` and `update` actions to the controller, once again using locale-based flash messages.
 
 _app/controller/notes_controller.rb_
 ```ruby
@@ -81,7 +83,7 @@ note:
         failure: "There was a problem saving your changes."
 ```
 
-Commit!
+Can you create and update notes if you browse directly to the `new` and `edit` paths? Commit!
 
 ```shell
 $ git add .
