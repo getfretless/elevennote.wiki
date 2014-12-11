@@ -54,3 +54,41 @@ $.get('http://yoursite.com/api/v1/notes.json?api_key=' + my_key +, function(data
   console.log(data);
 });
 ```
+
+This kind of seems a bit hackish, but now I think we understand the issue a bit more clearly.
+
+In true Rails fashion, let's replace it with a gem.
+
+In `API::APIController`, remove the `before_action` for `:set_access_control_headers`, as well as the method itself, and also remove the `preflight` action/method.
+
+In `routes.rb`, remove the `match '/api/*path'` catchall route for OPTIONS requests.
+
+In your `Gemfile`, add the `Rack::Cors` rack middleware and bundle:
+
+_Gemfile_
+
+```ruby
+gem 'rack-cors', require: 'rack/cors'
+```
+
+```shell
+$ bundle install
+```
+
+Then, add a configuration that covers everything under `/api/` to `config/application.rb`, inside the `class Application` declaration:
+
+_config/application.rb_
+
+```ruby
+    # Rack::Cors configuration
+    config.middleware.insert_before 0, 'Rack::Cors', debug: true, logger: Rails.logger do
+      allow do
+        origins '*'
+        resource '/api/*', headers: :any, methods: [:get, :post, :put, :patch, :delete, :options], max_age: 0
+      end
+    end
+```
+
+This will intercept those requests and set the correct headers for us.
+
+Commit.
