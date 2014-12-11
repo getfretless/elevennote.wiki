@@ -27,6 +27,26 @@ class API::APIController < ApplicationController
   # ...
 ````
 
+Now this will set the correct headers, however, some JavaScript clients will perform a "preflight" of the request with the `OPTIONS` HTTP method (which is usually not used in a normal Rails project).
+
+Rails' RESTful route declarations (like `resources :users`), won't create route entries for OPTIONS method requests, so we need to either add them to each resource that can be accessed or, since this is an API, write a blanket route to cover everything under `/api/`. Add this line to the `routes.rb` file:
+
+_config/routes.rb_
+
+```ruby
+  match '/api/*path' => 'api/api#preflight', via: [:options]
+```
+
+And add a public method to `api_controller.rb` to serve a 200 response, no matter what. Our app doesn't really need or support OPTIONS, but we need to conform to the spec. Since we don't actually need the body of the response, just a message saying "we got your message ok".
+
+_app/controllers/api/api_controller.rb_
+
+```ruby
+  def preflight
+    head :ok
+  end
+```
+
 Now, you should be able to access the API over Ajax with something like:
 
 ```javascript
