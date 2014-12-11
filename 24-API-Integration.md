@@ -5,9 +5,9 @@ We also want to be able to create notes from the API, so let's implement that ac
 _app/controllers/api/v1/notes_controller.rb_
 ```ruby
 def create
-  note = current_api_user.notes.build note_params
-  if note.save
-    redirect_to api_v1_note_path(note)
+  @note = current_api_user.notes.build note_params
+  if @note.save
+    render :show
   else
     render json: note.errors, status: :unprocessable_entity
   end
