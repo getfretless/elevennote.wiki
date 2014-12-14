@@ -24,15 +24,20 @@ Let's add a `jbuilder` view for `api/v1/notes#index` in `app/views/api/v1/notes/
 ```ruby
 json.array!(@notes) do |note|
   # json.extract! note, :id, :title, :body_text, :body_html, :created_at, :updated_at
+  # is equivalent to this, but I like this better.
   json.id note.id
   json.title note.title
+  json.body_text note.body_text
+  json.body_html note.body_html
+  json.created_at note.created_at
+  json.updated_at note.updated_at
   json.url api_v1_note_url(note, format: :json)
 end
 ```
 
 Note the `json.extract!` takes the `note` object, and an array of symbols that correspond to the columns we want to display. If those columns do change, then the json may not have a value for that anymore, but it will still include the JSON key in the response with that name. We've commented this line out, as we are going to specify our JSON keys and values one-at-a-time.
 
-In addition to `id` and `title`, note the custom attribute `json.url` that we've included to link to the URL for the object. This is a technique used for "disoverable" API's (sometimes called HyperMedia). This makes it apparent to an API consumer where it can go to get more information.
+In addition to the normal attributes, note the custom attribute `json.url` that we've included to link to the URL for the object. This is a technique used for "disoverable" API's (sometimes called HyperMedia). This makes it apparent to an API consumer where it can go to get more information.
 
 Now that the view is in place, we can remove the `render json: @notes.to_json` block from the controller action. Without a `render` or `redirect_to`, Rails will simply look for the appropriate view to render.
 
