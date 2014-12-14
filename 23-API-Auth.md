@@ -97,4 +97,19 @@ http://localhost:3000/api/v1/notes?api_key=some_long_api_key
 
 Huzzah! Sort of. We're not quite finished yet.
 
-Still, this seems like a good time to commit.
+Because PostgreSQL (and some other databases) won't always return records in order, so let's add a scope to make sure they always come back in the order they were created at, newest stuff first.
+
+_app/models/note.rb_
+
+```ruby
+scope :ordered, -> { order('created_at DESC') }
+```
+_app/controllers/api/v1/notes_controller.rb_
+
+```ruby
+  def index
+    @notes = current_api_user.notes.ordered
+  end
+```
+
+This seems like a good time to commit.
