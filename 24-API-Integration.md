@@ -119,6 +119,8 @@ We should be able to access some notes we own...
  "updated_at"=>"2014-11-18T21:17:02.446Z"}
 ```
 
+If it doesn't seem to be loading your api key from `secrets.yml` (`Rails.application.secrets.elevennote_api_key` doesn't work from Rails console), then you may need to restart your application, and also restart `spring` with `spring stop`. Spring sometimes caches config data even between server restarts. `spring stop` forces it to reload everything from scratch on next app boot-up.
+
 If it works, `create_from` should return JSON of the object created in ElevenNote. Look in ElevenNote, and you should see the note created from the Elevennit post.
 
 Pretty cool, huh? You don't want to have to do that from the console though. Let's add an action to Elevennit's `PostsController`.
